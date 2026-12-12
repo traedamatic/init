@@ -40,6 +40,10 @@ chmod +x git_hooks/pre-commit
 echo "Downloading code guidelines..."
 curl -fsSL -o code_guidelines.md "https://raw.githubusercontent.com/traedamatic/init/main/code_guidelines.md"
 
+# Download dev workflow (TDD + code review + security review), imported by CLAUDE.md
+echo "Downloading dev workflow..."
+curl -fsSL -o dev-workflow.md "https://raw.githubusercontent.com/traedamatic/init/main/dev-workflow.md"
+
 # Download CLAUDE.md
 echo "Downloading CLAUDE.md..."
 curl -fsSL -o CLAUDE.md "https://raw.githubusercontent.com/traedamatic/init/main/CLAUDE.md"
@@ -52,7 +56,7 @@ echo "Installing Claude Code commands..."
 for cmd in el-create-ticket el-dev-loop; do
   if [ ! -f "$CLAUDE_COMMANDS_DIR/$cmd.md" ]; then
     curl -fsSL -o "$CLAUDE_COMMANDS_DIR/$cmd.md" "https://raw.githubusercontent.com/traedamatic/init/main/commands/$cmd.md"
-    echo "  - Installed /el-$cmd → $CLAUDE_COMMANDS_DIR/$cmd.md"
+    echo "  - Installed /$cmd → $CLAUDE_COMMANDS_DIR/$cmd.md"
   else
     echo "  - Skipped /$cmd (already exists)"
   fi
@@ -65,6 +69,7 @@ echo "  - git_hooks/ directory created"
 echo "  - core.hooksPath set to git_hooks/"
 echo "  - .gitignore downloaded"
 echo "  - code_guidelines.md downloaded"
+echo "  - dev-workflow.md downloaded (TDD + code review + security review)"
 echo "  - CLAUDE.md downloaded"
 echo "  - Claude Code commands installed (el-create-ticket, el-dev-loop)"
 echo ""

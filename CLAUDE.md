@@ -1,6 +1,12 @@
 # Project Name
 
+Project type: dev
+Test command: `bun test`
+
 Please extend this file with more project related content
+
+## Dev workflow
+@dev-workflow.md
 
 ## GitHub Project
 
