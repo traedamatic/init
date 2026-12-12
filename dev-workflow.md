@@ -44,5 +44,8 @@ findings. Use the full `/impeccable` flow only for new pages or redesigns, not f
 ## Rules
 - Never weaken, skip or delete an assertion to get green. If a test contradicts the spec, stop and ask.
 - A feature is not done without tests and both reviews.
-- Keep the implementation minimal; minimalism never applies to testing the acceptance criteria.
+- **Implementation style — ponytail:** if the `ponytail` skill is installed, use it for steps 3–4
+  (smallest complete change, reuse before adding, no speculative code). This workflow overrides its
+  test minimum: every acceptance criterion gets its test. Not installed? Same principle anyway:
+  keep the implementation minimal, never the tests.
 - Report honestly: if a step was skipped, say which one and why.
